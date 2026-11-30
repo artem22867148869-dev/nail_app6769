@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#d8c9c8">
+<title>NAIL STUDIO</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+:root{--bg:#e6d9d8;--paper:#f8f1f0;--ink:#282223;--muted:#78696a;--line:#cbbbbb;--accent:#aa9293}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif}
+header{padding:22px 18px 12px;display:flex;justify-content:space-between;align-items:center}
+.brand{font-family:Georgia,serif;letter-spacing:3px;font-size:21px}.sub{font-size:10px;letter-spacing:2px;color:var(--muted);margin-top:4px}
+main{padding:8px 16px 100px;max-width:620px;margin:auto}
+.hero{border-radius:20px;min-height:180px;padding:24px 18px;background:linear-gradient(135deg,#b7a4a4,#eee3e1 48%,#998889);display:flex;flex-direction:column;justify-content:end;overflow:hidden;position:relative}
+.hero:before{content:"";position:absolute;width:190px;height:190px;border:1px solid #fff9;border-radius:50%;right:-30px;top:-50px;box-shadow:0 0 0 18px #fff2,0 0 0 38px #fff1}
+.hero h1{font:36px Georgia,serif;letter-spacing:2px;margin:0;z-index:1}.hero p{z-index:1;margin:7px 0 0;font-size:12px;letter-spacing:1px}
+.section-title{font:22px Georgia,serif;margin:25px 2px 13px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{border:1px solid var(--line);border-radius:16px;background:var(--paper);padding:17px 14px;min-height:95px;text-align:left;color:var(--ink);font-size:14px}
+.tile .ico{font-size:22px;display:block;margin-bottom:12px}.tile small{display:block;color:var(--muted);margin-top:5px}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:17px;padding:16px;margin:10px 0}
+button,.btn{border:0;border-radius:13px;background:var(--ink);color:white;padding:13px 15px;font-size:14px;width:100%;margin-top:9px}
+button.secondary{background:#e5d8d7;color:var(--ink);border:1px solid var(--line)}
+input,select,textarea{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fffaf9;color:var(--ink);margin:6px 0 10px;font:14px Arial}
+label{font-size:12px;color:var(--muted)}.row{display:flex;gap:8px}.row>*{flex:1}
+.hidden{display:none!important}.back{background:transparent;color:var(--ink);width:auto;padding:6px 0;margin:0 0 8px}
+.price{display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+nav{position:fixed;bottom:0;left:0;right:0;background:#f8f1f0ed;backdrop-filter:blur(12px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:10px 5px calc(10px + env(safe-area-inset-bottom));z-index:4}
+nav button{background:transparent;color:var(--ink);width:auto;margin:0;padding:5px;font-size:11px}
+nav span{display:block;font-size:19px;margin-bottom:3px}
+.note{font-size:12px;line-height:1.55;color:var(--muted)}
+.admin-head{font:22px Georgia,serif;letter-spacing:1px}
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:9px}.placeholder{aspect-ratio:1;border-radius:13px;background:linear-gradient(135deg,#b6a4a4,#f6ecea,#998889);display:grid;place-items:center;color:#fff;font:italic 16px Georgia}
+</style></head>
+<body>
+<header><div><div class="brand">NAIL STUDIO</div><div class="sub">BOOKING · BEAUTY · NOVOSIBIRSK</div></div><button id="adminGear" class="secondary" style="display:none;width:auto;margin:0;padding:9px 11px" onclick="page('admin')" aria-label="Админ-панель">⚙</button></header>
+<main>
+<section id="home">
+ <div class="hero"><h1>WELCOME</h1><p>ТВОЙ МАНИКЮР НАЧИНАЕТСЯ ЗДЕСЬ</p></div>
+ <div class="section-title">Выбери раздел</div>
+ <div class="grid">
+  <button class="tile" onclick="page('booking')"><span class="ico">♡</span>Записаться<small>Выбрать окошко</small></button>
+  <button class="tile" onclick="page('price')"><span class="ico">₽</span>Прайс<small>Услуги и стоимость</small></button>
+  <button class="tile" onclick="page('works')"><span class="ico">✧</span>Мои работы<small>Галерея маникюра</small></button>
+  <button class="tile" onclick="page('designs')"><span class="ico">◇</span>Дизайны<small>Категории дизайна</small></button>
+  <button class="tile" onclick="page('rules')"><span class="ico">☷</span>Правила<small>Перед посещением</small></button>
+  <button class="tile" onclick="page('contact')"><span class="ico">✉</span>Контакты<small>Связаться с мастером</small></button>
+ </div>
+ <p class="note" style="text-align:center;margin-top:20px">Запись считается подтверждённой только после ответа мастера.</p>
+</section>
+<section id="booking" class="hidden">
+ <button class="back" onclick="page('home')">← Назад</button><div class="section-title">Запись на маникюр</div>
+ <div class="panel"><label>Услуга</label><select id="service"><option>Маникюр с покрытием</option><option>Маникюр без покрытия</option><option>Коррекция / снятие</option></select>
+ <label>Длина</label><select id="length"><option>XS</option><option>S</option><option>M</option><option>L</option><option>XL</option><option>XXL</option><option>3XL</option><option>4XL</option></select>
+ <label>Дизайн</label><select id="design"><option>Без дизайна</option><option>MINIMAL</option><option>LITE</option><option>MEDIUM</option><option>HARD</option><option>Обсудить с мастером</option></select>
+ <label>Свободное окошко</label><select id="slot"><option value="">Свободные даты загрузятся после подключения</option></select>
+ <label>Имя</label><input id="clientName" placeholder="Как к вам обращаться?">
+ <label>Контакт для связи</label><input id="clientContact" placeholder="@username или телефон">
+ <label>Комментарий / ссылка на дизайн</label><textarea id="comment" rows="3" placeholder="Можно добавить ссылку на референс"></textarea>
+ <button onclick="sendRequest()">Отправить заявку</button><p class="note">Мастер подтвердит или отклонит заявку. До подтверждения время не закреплено.</p></div>
+</section>
+<section id="price" class="hidden"><button class="back" onclick="page('home')">← Назад</button><div class="section-title">PRICE LIST</div><div class="panel" id="prices"></div><p class="note">Когти +500 ₽ · Снятие без покрытия +500 ₽ · Снятие от другого мастера +300 ₽</p></section>
+<section id="works" class="hidden"><button class="back" onclick="page('home')">← Назад</button><div class="section-title">МОИ РАБОТЫ</div><div class="gallery"><div class="placeholder">your work</div><div class="placeholder">your work</div><div class="placeholder">your work</div><div class="placeholder">your work</div></div><p class="note">Фотографии будут добавляться мастером через админ-панель.</p></section>
+<section id="designs" class="hidden"><button class="back" onclick="page('home')">← Назад</button><div class="section-title">DESIGN MENU</div><div class="panel"><b>MINIMAL · +0 ₽</b><p class="note">Лёгкий декор, до 5 слайдеров/фигурок, фольга до 5 ногтей.</p><b>LITE · +150 ₽</b><p class="note">Больше 5 слайдеров, фигурок или фольги.</p><b>MEDIUM · +300 ₽</b><p class="note">Френч, ручная роспись, сложный аэрографинг.</p><b>HARD · +500 ₽</b><p class="note">Сложная роспись и объёмные детали.</p></div></section>
+<section id="rules" class="hidden"><button class="back" onclick="page('home')">← Назад</button><div class="section-title">ВАЖНО · ПРАВИЛА</div><div class="panel note">• До 16 лет нужно согласие родителей — достаточно голосового сообщения.<br><br>• Стерилизация инструментов проводится по СанПиН, мастер работает в маске и перчатках.<br><br>• Приходите трезвыми, вовремя и не заранее.<br><br>• Опоздание на 15 минут без предупреждения — отмена записи.<br><br>• Опоздание от 10 минут: +100 ₽ за каждые 10 минут.<br><br>• При сильном опоздании запись может быть отменена.<br><br>• Приходите по одному и присылайте дизайн заранее.<br><br>• Можно общаться, молчать, смотреть видео и слушать музыку.<br><br>• Табу: финансы мастера, вес и калории, виктимблейминг, романтизация запрещённых веществ и психических расстройств, непрошеная критика личности мастера.</div></section>
+<section id="contact" class="hidden"><button class="back" onclick="page('home')">← Назад</button><div class="section-title">CONTACT</div><div class="panel">По всем вопросам: <b>@b3nz0l</b><button onclick="openContact()">Написать мастеру</button></div></section>
+<section id="admin" class="hidden">
+ <button class="back" onclick="page('home')">← На главную</button>
+ <div class="admin-head">ADMIN PANEL</div><p class="note">Закрытый раздел мастера · Новосибирск</p>
+ <div class="grid">
+  <button class="tile" onclick="adminAction('add')">＋ Добавить окошко<small>Дата и время</small></button>
+  <button class="tile" onclick="adminAction('remove')">－ Удалить окошко<small>Закрыть свободное время</small></button>
+  <button class="tile" onclick="adminAction('requests')">▤ Заявки<small>Принять или отклонить</small></button>
+  <button class="tile" onclick="adminAction('schedule')">▦ Расписание<small>Свободно и занято</small></button>
+  <button class="tile" onclick="adminAction('prices')">₽ Изменить прайс<small>Цены и доплаты</small></button>
+  <button class="tile" onclick="adminAction('photos')">✧ Добавить фото<small>Галерея работ</small></button>
+ </div><div class="panel" id="adminInfo">Выберите действие. После подключения backend изменения будут сохраняться и отображаться клиентам.</div>
+</section>
+</main>
+<nav><button onclick="page('home')"><span>⌂</span>Главная</button><button onclick="page('booking')"><span>♡</span>Запись</button><button onclick="page('price')"><span>₽</span>Прайс</button><button onclick="page('works')"><span>✧</span>Работы</button></nav>
+<script>
+const tg=window.Telegram?.WebApp;
+async function checkAdminAccess(){
+  const gear=document.getElementById('adminGear');
+  if(!gear || !tg?.initData) return;
+  try {
+    const r=await fetch('/api/me',{method:'GET',headers:{'X-Telegram-Init-Data':tg.initData}});
+    if(r.ok){const data=await r.json();if(data && data.is_admin===true) gear.style.display='block';}
+  } catch(e) { /* No backend: keep the admin entry hidden. */ }
+}
+if(tg){tg.ready();tg.expand();checkAdminAccess();try{tg.setHeaderColor('#d8c9c8');tg.setBackgroundColor('#e6d9d8')}catch(e){}}
+const pages=['home','booking','price','works','designs','rules','contact','admin'];
+function page(id){pages.forEach(p=>document.getElementById(p).classList.toggle('hidden',p!==id));window.scrollTo(0,0)}
+const prices=[['XS','1400 ₽'],['S','1700 ₽'],['M','2000 ₽'],['L','2300 ₽'],['XL','2600 ₽'],['XXL','2900 ₽'],['3XL','3200 ₽'],['4XL','3500 ₽']];
+document.getElementById('prices').innerHTML=prices.map(x=>`<div class="price"><span>${x[0]}</span><b>${x[1]}</b></div>`).join('');
+function sendRequest(){const fields=['clientName','clientContact','slot'];if(fields.some(x=>!document.getElementById(x).value)){alert('Заполните имя, контакт и выберите свободное окошко после подключения расписания.');return}alert('Заявка будет отправлена мастеру после подключения сервера.');}
+function openContact(){if(tg?.openTelegramLink)tg.openTelegramLink('https://t.me/b3nz0l');else location.href='https://t.me/b3nz0l'}
+function adminAction(a){const names={add:'Добавление даты и времени окошка',remove:'Удаление свободного окошка',requests:'Список заявок с кнопками принять / отклонить',schedule:'Календарь свободных и занятых окошек',prices:'Редактирование цен и доплат',photos:'Загрузка фотографий в галерею'};document.getElementById('adminInfo').textContent=names[a]+'. Для реального сохранения изменений подключается сервер и проверка Telegram ID владельца.'}
+</script></body></html>
